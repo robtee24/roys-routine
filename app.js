@@ -114,6 +114,7 @@ const icons = {
 
 let currentStep = Number(localStorage.getItem("roys-routine-step")) || 0;
 currentStep = Math.min(Math.max(currentStep, 0), steps.length);
+let completionTimer;
 
 const ui = {
   card: document.querySelector("#step-card"),
@@ -130,13 +131,14 @@ const ui = {
   progressTrack: document.querySelector(".progress-track"),
   progressFill: document.querySelector("#progress-fill"),
   complete: document.querySelector("#complete-button"),
-  allSteps: document.querySelector("#all-steps-button"),
+  back: document.querySelector("#back-button"),
   allStepsList: document.querySelector("#all-steps-list"),
   allStepsDialog: document.querySelector("#all-steps-dialog"),
   timeline: document.querySelector("#timeline-button"),
   timelineDialog: document.querySelector("#timeline-dialog"),
   help: document.querySelector("#help-button"),
   helpDialog: document.querySelector("#help-dialog"),
+  celebration: document.querySelector("#completion-celebration"),
   actions: document.querySelector(".actions"),
   footer: document.querySelector(".footer-note"),
 };
@@ -158,6 +160,9 @@ function render() {
   }
 
   const step = steps[currentStep];
+  ui.back.disabled = currentStep === 0;
+  ui.complete.disabled = false;
+  ui.complete.innerHTML = "<span>Mark step complete</span>";
   ui.progressLabel.textContent = `Step ${currentStep + 1} of ${steps.length}`;
   ui.number.textContent = String(currentStep + 1).padStart(2, "0");
   ui.category.textContent = step.category;
@@ -182,7 +187,24 @@ function renderAllSteps() {
 }
 
 function completeStep() {
-  currentStep += 1;
+  if (completionTimer) return;
+
+  ui.complete.disabled = true;
+  ui.complete.textContent = "Step marked complete";
+  ui.celebration.hidden = false;
+  completionTimer = window.setTimeout(() => {
+    ui.celebration.hidden = true;
+    completionTimer = undefined;
+    currentStep += 1;
+    localStorage.setItem("roys-routine-step", currentStep);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, 1250);
+}
+
+function goBack() {
+  if (currentStep === 0) return;
+  currentStep -= 1;
   localStorage.setItem("roys-routine-step", currentStep);
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -196,12 +218,16 @@ function restart(event) {
 }
 
 ui.complete.addEventListener("click", completeStep);
-ui.allSteps.addEventListener("click", () => ui.allStepsDialog.showModal());
+ui.back.addEventListener("click", goBack);
 ui.timeline.addEventListener("click", () => ui.timelineDialog.showModal());
 ui.help.addEventListener("click", () => ui.helpDialog.showModal());
 document.querySelector("#open-fussy-tips").addEventListener("click", () => {
   ui.timelineDialog.close();
   ui.helpDialog.showModal();
+});
+document.querySelector("#open-all-steps").addEventListener("click", () => {
+  ui.timelineDialog.close();
+  ui.allStepsDialog.showModal();
 });
 ui.detailsToggle.addEventListener("click", () => {
   const isOpen = ui.detailsToggle.getAttribute("aria-expanded") === "true";

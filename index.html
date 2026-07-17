@@ -66,10 +66,12 @@
       </section>
 
       <div class="actions">
-        <button class="button button-secondary" id="all-steps-button">See all steps</button>
+        <button class="button button-secondary" id="back-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h10"/></svg>
+          Go back
+        </button>
         <button class="button button-primary" id="complete-button">
-          <span>Completed</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg>
+          <span>Mark step complete</span>
         </button>
       </div>
 
@@ -139,8 +141,16 @@
         <p>Pause, pick him up, and comfort him. A short walk, a little water, or a favorite song can help.</p>
         <button class="text-button" id="open-fussy-tips">See all comfort tips <span aria-hidden="true">→</span></button>
       </div>
+      <button class="text-button all-steps-link" id="open-all-steps">See all bedtime steps <span aria-hidden="true">→</span></button>
       <button class="button button-primary full-width" data-close-dialog="timeline-dialog">Back to routine</button>
     </dialog>
+
+    <div class="completion-celebration" id="completion-celebration" aria-live="polite" hidden>
+      <p>Nice job! On to the next step.</p>
+      <div class="roy-runway" aria-hidden="true">
+        <img src="assets/roy-smile.jpg" alt="" />
+      </div>
+    </div>
 
     <template id="complete-template">
       <section class="done-card" aria-live="polite">
