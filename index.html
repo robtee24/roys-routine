@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calm, step-by-step bedtime guide for Roy's caregivers."
+    />
+    <title>Roy's Routine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <a class="brand" href="#" aria-label="Restart Roy's bedtime routine">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M21.6 3.8a12.5 12.5 0 1 0 6.6 22.9A11 11 0 1 1 21.6 3.8Z" fill="currentColor"/></svg>
+          </span>
+          <span>Roy’s Routine</span>
+        </a>
+        <button class="icon-button" id="help-button" aria-label="Open help and fussy tips">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9c0 2.25.83 4.3 2.2 5.87L4 21l3.45-1.2A8.96 8.96 0 0 0 12 21Z"/><path d="M9.6 9a2.45 2.45 0 1 1 4.55 1.28c-.82 1.42-2.15 1.55-2.15 3.22"/><path d="M12 16.9h.01"/></svg>
+        </button>
+      </header>
+
+      <section class="welcome" aria-labelledby="routine-heading">
+        <p class="eyebrow">Bedtime made simple</p>
+        <h1 id="routine-heading">One calm step<br />at a time.</h1>
+        <p>Follow Roy’s evening routine at your own pace. You’ve got this.</p>
+      </section>
+
+      <section class="progress-section" aria-label="Bedtime routine progress">
+        <div class="progress-labels">
+          <span id="progress-label">Step 1 of 8</span>
+          <span id="progress-percent">0% complete</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="progress-label">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="step-card" id="step-card" aria-live="polite">
+        <div class="step-topline">
+          <span class="step-number" id="step-number">01</span>
+          <span class="step-category" id="step-category">First things first</span>
+        </div>
+        <div class="step-icon" id="step-icon" aria-hidden="true"></div>
+        <h2 id="step-title">Get the bath ready</h2>
+        <p class="step-summary" id="step-summary"></p>
+        <div class="safety-note" id="safety-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.7 20h18.6L12 3Z"/><path d="M12 9v4.5M12 17h.01"/></svg>
+          <p id="safety-text"></p>
+        </div>
+        <button class="details-toggle" id="details-toggle" aria-expanded="false">
+          See step details
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="step-details" id="step-details" hidden></div>
+      </section>
+
+      <div class="actions">
+        <button class="button button-secondary" id="all-steps-button">See all steps</button>
+        <button class="button button-primary" id="complete-button">
+          <span>Completed</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.2 4.2L19 6.5"/></svg>
+        </button>
+      </div>
+
+      <button class="timeline-button" id="timeline-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="3"/></svg>
+        Timeline & tips
+        <span>Quick evening overview</span>
+      </button>
+      <p class="footer-note">Need a reset? Tap the chat bubble for quick comfort ideas.</p>
+    </main>
+
+    <dialog class="sheet" id="all-steps-dialog" aria-labelledby="all-steps-title">
+      <div class="sheet-header">
+        <div>
+          <p class="eyebrow">The whole routine</p>
+          <h2 id="all-steps-title">Tonight’s steps</h2>
+        </div>
+        <button class="icon-button close-button" data-close-dialog="all-steps-dialog" aria-label="Close all steps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <ol class="all-steps-list" id="all-steps-list"></ol>
+      <button class="button button-primary full-width" data-close-dialog="all-steps-dialog">Back to current step</button>
+    </dialog>
+
+    <dialog class="sheet help-sheet" id="help-dialog" aria-labelledby="help-title">
+      <div class="sheet-header">
+        <div>
+          <p class="eyebrow">If Roy gets fussy</p>
+          <h2 id="help-title">Try one calm reset</h2>
+        </div>
+        <button class="icon-button close-button" data-close-dialog="help-dialog" aria-label="Close help">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="help-content">
+        <p>It is okay to pause the routine. A calm, comforting reset is always the right move.</p>
+        <ul>
+          <li>Pick him up and hold or rock him until he calms down.</li>
+          <li>Try a short walk, a few minutes outside, or a little water.</li>
+          <li>Ask Alexa for “Baby Shark,” “The Happy Song,” or “Kooky Little Coconut.”</li>
+          <li>If he cries after being put down, comfort him and try laying him back in the crib again.</li>
+        </ul>
+        <div class="callout"><strong>Remember:</strong> There is no need to let him cry. Comfort him and try again.</div>
+      </div>
+      <button class="button button-primary full-width" data-close-dialog="help-dialog">Got it</button>
+    </dialog>
+
+    <dialog class="sheet" id="timeline-dialog" aria-labelledby="timeline-title">
+      <div class="sheet-header">
+        <div>
+          <p class="eyebrow">Evening at a glance</p>
+          <h2 id="timeline-title">Timeline & tips</h2>
+        </div>
+        <button class="icon-button close-button" data-close-dialog="timeline-dialog" aria-label="Close timeline and tips">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <ol class="timeline-list">
+        <li><time>4:15 PM</time><div><strong>Parents leave</strong><span>Roy may be napping. Let him sleep, but wake him by 5:00 PM at the latest.</span></div></li>
+        <li><time>4:30–5:00</time><div><strong>Bottle</strong><span>Offer about 5 oz. Burp as needed; it is okay if he does not finish it all.</span></div></li>
+        <li><time>After bottle</time><div><strong>Playtime</strong><span>Playpen, his room, or the bed are all great options. Keep a hand close near the bed — he is a roller.</span></div></li>
+        <li><time>7:00 PM</time><div><strong>Start bedtime</strong><span>Open the guided routine to go one calm step at a time.</span></div></li>
+      </ol>
+      <div class="tip-panel">
+        <strong>If he gets fussy</strong>
+        <p>Pause, pick him up, and comfort him. A short walk, a little water, or a favorite song can help.</p>
+        <button class="text-button" id="open-fussy-tips">See all comfort tips <span aria-hidden="true">→</span></button>
+      </div>
+      <button class="button button-primary full-width" data-close-dialog="timeline-dialog">Back to routine</button>
+    </dialog>
+
+    <template id="complete-template">
+      <section class="done-card" aria-live="polite">
+        <div class="done-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></svg>
+        </div>
+        <p class="eyebrow">All done</p>
+        <h2>Goodnight, Roy.</h2>
+        <p>Turn on the baby monitor, take a breath, and relax. You did a wonderful job.</p>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
